@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tong Tin – Flow Diagram & 12‑Slice Circle</title>
+  <style>
+    :root{
+      --bg:#0f172a;          /* slate-900 */
+      --panel:#111827;       /* gray-900 */
+      --card:#0b1220;        /* deep panel */
+      --muted:#94a3b8;       /* slate-400 */
+      --text:#e5e7eb;        /* gray-200 */
+      --accent:#22d3ee;      /* cyan-400 */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial;
+      background: radial-gradient(1000px 600px at 10% -10%, #1f2937 0%, transparent 60%),
+                  radial-gradient(800px 500px at 120% 10%, #0ea5e9 0%, transparent 45%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    .wrap{max-width:1200px;margin:40px auto;padding:0 20px}
+    .title{display:flex;align-items:center;gap:.75rem;margin-bottom:12px}
+    .title h1{font-size:clamp(28px,3vw,40px);margin:0}
+    .subtitle{color:var(--muted);margin:0 0 28px}
+    .panel{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:20px;box-shadow:var(--shadow)}
+    .grid{display:grid;grid-template-columns:1fr;gap:22px}
+    @media(min-width:1000px){.grid{grid-template-columns:1.2fr .8fr}}
+    .pad{padding:22px}
+    .badge{font-size:12px;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#a5f3fc;background:rgba(34,211,238,.08)}
+    /* Chip legend */
+    .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.15);padding:6px 10px;border-radius:999px;font-size:12px;background:rgba(255,255,255,.03)}
+    .dot{width:10px;height:10px;border-radius:50%}
+    /* Utility */
+    .center{display:flex;justify-content:center;align-items:center}
+    .muted{color:var(--muted)}
+    .note{font-size:13px;color:#cbd5e1}
+    .stack{display:grid;gap:10px}
+    .btn{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--text);padding:.6rem .9rem;border-radius:12px;cursor:pointer}
+    .btn:hover{background:rgba(255,255,255,.08)}
+    /* SVG help */
+    svg{max-width:100%;height:auto}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="title">
+      <span class="badge">TONG TIN UI MAP</span>
+      <h1>Colorful Flow Diagram & 12‑Slice Circular Rotation</h1>
+    </div>
+    <p class="subtitle">Drop this file into any project as a starting point. All labels and colors are easy to edit in the SVG.</p>
+
+    <div class="grid">
+      <!-- FLOW DIAGRAM CARD -->
+      <section class="panel pad">
+        <h2 style="margin-top:0">Flow Diagram (UX System Map)</h2>
+        <p class="note">Shows the journey from <strong>Start/Home</strong> → <strong>Create/Join</strong> → <strong>Cycle</strong> → <strong>Tracking</strong> → <strong>End</strong>.</p>
+
+        <!-- Responsive SVG flowchart -->
+        <svg viewBox="0 0 1200 900" role="img" aria-label="Tong Tin flow diagram with colored stages">
+          <defs>
+            <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="10" flood-opacity="0.25"/>
+            </filter>
+            <!-- Rounded card symbol -->
+            <symbol id="card" viewBox="0 0 360 160">
+              <rect x="0" y="0" rx="22" ry="22" width="360" height="160" fill="var(--card)" stroke="rgba(255,255,255,.15)" filter="url(#soft)"/>
+            </symbol>
+            <!-- Arrow marker -->
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto">
+              <path d="M0,0 L10,5 L0,10 Z" fill="currentColor"></path>
+            </marker>
+          </defs>
+
+          <!-- ROW 1 -->
+          <g transform="translate(60,60)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">START / HOME</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Create group</text>
+              <text x="24" y="95">• Join existing</text>
+              <text x="24" y="120">• Active / Completed</text>
+            </g>
+          </g>
+
+          <g transform="translate(420,60)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">CREATE GROUP</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Amount, frequency, cycle length</text>
+              <text x="24" y="95">• Rules: payout order, penalties</text>
+              <text x="24" y="120">• Invite members</text>
+            </g>
+          </g>
+
+          <g transform="translate(780,60)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">GROUP DASHBOARD</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Members & payout queue</text>
+              <text x="24" y="95">• Schedule & countdown</text>
+              <text x="24" y="120">• Status & notifications</text>
+            </g>
+          </g>
+
+          <!-- ROW 2 -->
+          <g transform="translate(60,320)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">JOIN GROUP</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Enter code / link</text>
+              <text x="24" y="95">• Review rules</text>
+              <text x="24" y="120">• Confirm & see slot</text>
+            </g>
+          </g>
+
+          <g transform="translate(420,320)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">CYCLE (WEEK/MONTH)</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Members pay contribution</text>
+              <text x="24" y="95">• Payout to turn holder</text>
+              <text x="24" y="120">• Receipts & alerts</text>
+            </g>
+          </g>
+
+          <g transform="translate(780,320)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">TRACKING & HISTORY</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Payment logs</text>
+              <text x="24" y="95">• Received history</text>
+              <text x="24" y="120">• Exports (CSV/PDF)</text>
+            </g>
+          </g>
+
+          <!-- ROW 3 -->
+          <g transform="translate(60,580)">
+            <use href="#card"/>
+            <text x="24" y="38" font-size="26" font-weight="700">END OF CYCLE</text>
+            <g class="muted" font-size="18">
+              <text x="24" y="70">• Mark completed</text>
+              <text x="24" y="95">• Restart with same group</text>
+              <text x="24" y="120">• Final report</text>
+            </g>
+          </g>
+
+          <!-- Flow arrows -->
+          <g stroke-width="4" fill="none" stroke="#38bdf8" marker-end="url(#arrow)">
+            <path d="M420,140 L420,140" />
+            <path d="M420,140 L420,140" />
+            <path d="M420,140" />
+            <!-- Start → Create -->
+            <path d="M420,140 H 420" visibility="hidden"/>
+          </g>
+          
+          <!-- Visible custom arrows -->
+          <g stroke-width="4" fill="none" marker-end="url(#arrow)">
+            <path stroke="#22d3ee" d="M420,140 H 420" />
+            <path stroke="#22d3ee" d="M420,140 H 420" />
+          </g>
+
+          <!-- Straight arrows between cards -->
+          <g stroke-width="4" fill="none" marker-end="url(#arrow)">
+            <path stroke="#22d3ee" d="M420,140 H 760"/>               <!-- Create → Dashboard -->
+            <path stroke="#a78bfa" d="M240,220 V 320"/>                 <!-- Start ↓ Join -->
+            <path stroke="#34d399" d="M600,220 V 320"/>                 <!-- Create ↓ Cycle -->
+            <path stroke="#f59e0b" d="M960,220 V 320"/>                 <!-- Dashboard ↓ Tracking -->
+            <path stroke="#e879f9" d="M240,480 V 580"/>                 <!-- Join ↓ End -->
+            <path stroke="#22d3ee" d="M600,480 C 700,520 860,560 960,640"/> <!-- Cycle → End (curve) -->
+            <path stroke="#38bdf8" d="M240,660 C 420,760 800,760 960,660"/>   <!-- End back to Dashboard (loop) -->
+          </g>
+        </svg>
+
+        <div class="legend">
+          <span class="chip"><span class="dot" style="background:#22d3ee"></span>Primary flow</span>
+          <span class="chip"><span class="dot" style="background:#a78bfa"></span>Alternate join</span>
+          <span class="chip"><span class="dot" style="background:#34d399"></span>Create → Cycle</span>
+          <span class="chip"><span class="dot" style="background:#f59e0b"></span>Dash → Tracking</span>
+          <span class="chip"><span class="dot" style="background:#e879f9"></span>Cycle → End</span>
+        </div>
+      </section>
+
+      <!-- CIRCULAR 12‑SLICE CARD -->
+      <section class="panel pad">
+        <h2 style="margin-top:0">12‑Slice Circular Rotation</h2>
+        <p class="note">Each slice is a member (A → L). Change <code>members</code> or amounts in the script to regenerate.</p>
+
+        <div id="circleMount" class="center" style="padding:10px 0">
+          <!-- SVG injected by script -->
+        </div>
+
+        <div class="stack">
+          <button class="btn" id="downloadSvg">Download as SVG</button>
+          <span class="muted" style="font-size:12px">Tip: edit names/amounts below and the circle will update instantly.</span>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
+            <label class="note">Members (comma):<br><input id="names" style="width:100%;padding:.55rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--text)" value="A,B,C,D,E,F,G,H,I,J,K,L"></label>
+            <label class="note">Amount:<br><input id="amount" type="number" value="1200" style="width:100%;padding:.55rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--text)"></label>
+            <label class="note">Radius:<br><input id="radius" type="number" value="170" style="width:100%;padding:.55rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--text)"></label>
+            <label class="note">Inner Gap (%):<br><input id="innerGap" type="number" value="55" style="width:100%;padding:.55rem;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--text)"></label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="muted" style="margin-top:22px">Built as a single HTML file (no dependencies). SVGs scale cleanly for export/print.</p>
+  </div>
+
+  <script>
+    // ====== 12‑Slice Circle Generator (pure SVG) ======
+    const mount = document.getElementById('circleMount');
+    const namesInput = document.getElementById('names');
+    const amountInput = document.getElementById('amount');
+    const radiusInput = document.getElementById('radius');
+    const innerGapInput = document.getElementById('innerGap');
+    const dlBtn = document.getElementById('downloadSvg');
+
+    const palette = [
+      '#f59e0b','#fb7185','#10b981','#60a5fa','#f472b6','#34d399','#f97316','#22c55e','#38bdf8','#a78bfa','#facc15','#ef4444'
+    ];
+
+    function polarToCartesian(cx, cy, r, angle){
+      const rad = (angle-90) * Math.PI/180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+
+    function arcPath(cx, cy, r, startAngle, endAngle){
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const large = endAngle - startAngle <= 180 ? 0 : 1;
+      return `M ${start.x} ${start.y} A ${r} ${r} 0 ${large} 0 ${end.x} ${end.y}`;
+    }
+
+    function generate(){
+      const names = namesInput.value.split(',').map(s=>s.trim()).filter(Boolean);
+      const amount = Number(amountInput.value || 0);
+      const R = Number(radiusInput.value || 170);
+      const innerPct = Math.max(0, Math.min(95, Number(innerGapInput.value || 55)));
+      const rInner = R * (innerPct/100);
+      const size = R*2 + 80; // padding
+      const cx = size/2, cy = size/2;
+      const per = 360 / names.length;
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+
+      // background ring
+      const ring = document.createElementNS(svg.namespaceURI,'circle');
+      ring.setAttribute('cx', cx); ring.setAttribute('cy', cy);
+      ring.setAttribute('r', R+8);
+      ring.setAttribute('fill','rgba(255,255,255,.03)');
+      ring.setAttribute('stroke','rgba(255,255,255,.12)');
+      ring.setAttribute('stroke-width','2');
+      svg.appendChild(ring);
+
+      // slices
+      for(let i=0;i<names.length;i++){
+        const start = i*per, end = (i+1)*per - 2; // small gap
+        const outer = arcPath(cx,cy,R,start,end);
+        const inner = arcPath(cx,cy,rInner,end,start);
+        const d = `${outer} L ${polarToCartesian(cx,cy,rInner,end).x} ${polarToCartesian(cx,cy,rInner,end).y} ${inner} Z`;
+        const path = document.createElementNS(svg.namespaceURI,'path');
+        path.setAttribute('d', d);
+        path.setAttribute('fill', palette[i % palette.length]);
+        path.setAttribute('stroke','rgba(0,0,0,.35)');
+        path.setAttribute('stroke-width','1');
+        svg.appendChild(path);
+
+        // label
+        const mid = start + per/2;
+        const labelPos = polarToCartesian(cx,cy,(R+rInner)/2, mid);
+        const text = document.createElementNS(svg.namespaceURI,'text');
+        text.setAttribute('x', labelPos.x);
+        text.setAttribute('y', labelPos.y);
+        text.setAttribute('font-size','14');
+        text.setAttribute('font-weight','700');
+        text.setAttribute('text-anchor','middle');
+        text.setAttribute('dominant-baseline','middle');
+        text.setAttribute('fill','#0b1220');
+        text.textContent = names[i];
+        svg.appendChild(text);
+
+        const text2 = document.createElementNS(svg.namespaceURI,'text');
+        text2.setAttribute('x', labelPos.x);
+        text2.setAttribute('y', labelPos.y+16);
+        text2.setAttribute('font-size','12');
+        text2.setAttribute('text-anchor','middle');
+        text2.setAttribute('dominant-baseline','middle');
+        text2.setAttribute('fill','#0b1220');
+        text2.textContent = amount>0 ? `$${amount.toLocaleString()}` : '';
+        svg.appendChild(text2);
+      }
+
+      // center title
+      const center = document.createElementNS(svg.namespaceURI,'circle');
+      center.setAttribute('cx',cx); center.setAttribute('cy',cy);
+      center.setAttribute('r', rInner-10);
+      center.setAttribute('fill','white');
+      center.setAttribute('fill-opacity','0.85');
+      svg.appendChild(center);
+
+      const t1 = document.createElementNS(svg.namespaceURI,'text');
+      t1.setAttribute('x',cx); t1.setAttribute('y',cy-6);
+      t1.setAttribute('text-anchor','middle');
+      t1.setAttribute('font-weight','800');
+      t1.setAttribute('font-size','24');
+      t1.textContent='TONG TIN';
+      svg.appendChild(t1);
+
+      const t2 = document.createElementNS(svg.namespaceURI,'text');
+      t2.setAttribute('x',cx); t2.setAttribute('y',cy+18);
+      t2.setAttribute('text-anchor','middle');
+      t2.setAttribute('font-size','12');
+      t2.setAttribute('fill','#334155');
+      t2.textContent='12‑slice rotation';
+      svg.appendChild(t2);
+
+      mount.innerHTML='';
+      mount.appendChild(svg);
+    }
+
+    function downloadCurrentSVG(){
+      const svg = mount.querySelector('svg');
+      const blob = new Blob([svg.outerHTML], {type:'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'tong-tin-12-slice.svg';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    namesInput.addEventListener('input', generate);
+    amountInput.addEventListener('input', generate);
+    radiusInput.addEventListener('input', generate);
+    innerGapInput.addEventListener('input', generate);
+    dlBtn.addEventListener('click', downloadCurrentSVG);
+
+    generate();
+  </script>
+</body>
+</html>
